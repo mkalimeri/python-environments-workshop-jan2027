@@ -158,6 +158,16 @@ uv run python app.py
 
 **Checkpoint:** Does the application work again?
 
+### Other useful uv commands
+
+We used `uv sync` and `uv run` in this exercise. uv also provides commands for other dependency management tasks:
+
+- `uv add <package>` — adds a dependency to `pyproject.toml` and updates the lockfile and environment.
+- `uv lock` — creates or updates `uv.lock` without synchronizing the environment.
+- `uv pip` — provides commands similar to pip for installing and managing packages directly in an environment.
+
+We will not use these commands in this workshop, but you may encounter them in other Python projects.
+
 ### 6. Compare the approaches
 
 In Exercise 1, you used:

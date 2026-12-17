@@ -43,7 +43,7 @@ You do not need to install the workshop application dependencies in advance.
 
 ## Get the workshop files
 
-Clone the repository _TODO (before publication) placeholder link_:
+Clone the workshop repository:
 
 ```bash
 git clone https://github.com/pyladiesams/python-environments-workshop-jan2027.git

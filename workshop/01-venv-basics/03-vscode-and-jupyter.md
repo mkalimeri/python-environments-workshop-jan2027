@@ -20,6 +20,41 @@ In VS Code, open `app.py`.
 - Search for **Python: Select Interpreter**.
 - Select the `.venv` environment inside `01-venv-basics`.
 
+**Cannot find `.venv` in the list?**
+
+If VS Code does not automatically detect your virtual environment, you can select the Python executable manually.
+
+**Option 1: Browse to the executable**
+
+1. Select **Enter interpreter path → Find...**.
+2. Navigate to your project folder (`01-venv-basics`).
+3. Open the `.venv` folder you created in Part 1.
+4. Select the Python executable:
+   - **macOS/Linux:** `bin/python`
+   - **Windows:** `Scripts/python.exe`
+
+**Option 2: Paste the full executable path**
+
+If you cannot find `.venv` in the file picker (it may be hidden on macOS/Linux), you can retrieve its full path:
+
+1. In your external terminal, activate the virtual environment if it is not already active.
+2. Run:
+
+   ```bash
+   python -c "import sys; print(sys.executable)"
+   ```
+
+3. Copy the path printed in the terminal.
+4. In VS Code, select **Enter interpreter path**, then paste that path.
+
+This is the same `sys.executable` command you used in Part 1 to identify which Python is running.
+
+**Why does this matter?**
+
+VS Code uses the selected Python interpreter for more than running code. Its Python analysis tools also use the selected environment to resolve imports. For example, if VS Code reports that `emoji` cannot be resolved, selecting the correct `.venv` interpreter may make the warning disappear.
+
+Other development tools, such as test runners, may also depend on which interpreter or environment is selected.
+
 **Checkpoint:** Does the selected interpreter point inside your project's `.venv` directory?
 
 **3. Run the application**

@@ -16,6 +16,8 @@ macOS / Linux:
 python3 --version
 ```
 
+If `python3` is not found, try `python --version` instead. If it reports Python 3.10 or newer, use `python` wherever the instructions show `python3` before activating the virtual environment.
+
 Windows PowerShell:
 
 ```powershell
@@ -64,7 +66,7 @@ py -c "import sys; print(sys.executable)"
 
 Compare the results. Are they pointing to the Python installation you expected?
 
-**Remember:** The version tells us which Python release is running. `sys.executable` tells us which Python executable is running.
+**Remember:** The version tells us which Python release is running. `which` shows where your terminal finds the Python command, while `sys.executable` shows the executable path reported by the running Python process. These paths may differ because a command can be a symbolic link (a shortcut pointing to another file) or be managed by a tool that redirects it to another Python installation.
 
 **Using a different Python?**
 
@@ -210,7 +212,11 @@ The Python version should remain the same, but the executable path changes.
 python -m pip install --upgrade pip
 ```
 
-`pip` is Python's package installer. Updating it helps avoid installation problems caused by older versions.
+`pip` is Python's package installer. Updating it helps avoid installation problems caused by older versions. This updates `pip` inside your active virtual environment. It does not upgrade Python itself or the system-wide `pip` installation.
+
+**Why `python -m pip`?**
+
+This runs `pip` using the Python interpreter selected by the `python` command. If we run `pip` directly, it might belong to a different Python installation or virtual environment, causing packages to be installed in the wrong place. Using `python -m pip` helps us install and manage packages in the intended environment.
 
 **Checkpoint:** The command should complete successfully. You have updated pip inside `.venv`, not Python itself.
 
@@ -235,10 +241,6 @@ Creating and activating an environment gives your project an isolated place to i
 ```bash
 python -m pip install emoji
 ```
-
-Why `python -m pip`?
-
-This runs `pip` using the Python interpreter selected by the `python` command, helping ensure that the package is installed into the environment you are using.
 
 **Terminal:** Run the application again:
 
